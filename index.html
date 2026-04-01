@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Autenticação</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<div class="container">
+
+  <div id="loginScreen">
+    <h2>Login</h2>
+    <form id="loginForm" onsubmit="handleLocalLogin(event)">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <div id="statusMessage" class="status-message hidden"></div>
+    <p>Ou faça login com Google</p>
+    <div id="loginDiv" class="google-login-btn"></div>
+    <button onclick="showRegister()">Cadastrar</button>
+    <div class="profile-credit">Brayan Pereira da Silva • RA: 2023100832</div>
+  </div>
+
+  <div id="registerScreen" class="hidden">
+    <h2>Cadastro</h2>
+    <form id="registerForm" onsubmit="handleRegister(event)">
+      <input type="email" id="regEmail" placeholder="Email" required>
+      <input type="password" id="regPassword" placeholder="Senha" required>
+      <input type="password" id="regConfirmPassword" placeholder="Confirmar Senha" required>
+      <button type="submit">Cadastrar</button>
+    </form>
+    <button onclick="showLogin()">Voltar ao Login</button>
+  </div>
+
+  <div id="verifyScreen" class="hidden">
+    <h2>Verificação de Email</h2>
+    <p>Enviamos um código para o email informado. Digite abaixo para confirmar.</p>
+    <input type="text" id="verifyCode" placeholder="Código de verificação" required>
+    <button onclick="confirmCode()">Confirmar Código</button>
+    <button onclick="resendCode()">Reenviar Código</button>
+    <button onclick="showLogin()">Cancelar</button>
+  </div>
+
+  <div id="userArea" class="hidden">
+    <h2>Área do Usuário</h2>
+    <p class="email" id="userEmail"></p>
+    <p>Bem-vindo à sua área pessoal.</p>
+    <button onclick="goAdmin()">Acessar Área Admin</button>
+    <button onclick="logout()">Sair</button>
+  </div>
+
+  <div id="adminArea" class="hidden">
+    <h2>Área Administrativa</h2>
+    <div class="admin-content">
+      <p>Você tem acesso total ao sistema.</p>
+      <h3>Gerenciar Usuários</h3>
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Papel</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody">
+        </tbody>
+      </table>
+      <button onclick="viewLogs()">Ver Logs</button>
+    </div>
+    <button onclick="logout()">Sair</button>
+  </div>
+
+  <div id="logsScreen" class="hidden">
+    <h2>Logs do Sistema</h2>
+    <div id="logsContent"></div>
+    <button onclick="showAdmin()">Voltar</button>
+  </div>
+
+  <div id="denied" class="hidden">
+    <h2 class="error">Acesso Negado</h2>
+    <p>Você não tem permissão para acessar esta área.</p>
+    <button onclick="showLogin()">Voltar ao Login</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
